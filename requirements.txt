@@ -1,0 +1,6 @@
+chromadb>=1.5
+pypdf>=6.0
+sentence-transformers>=5.0
+langchain-text-splitters>=1.0
+google-genai>=1.0
+python-dotenv>=1.0
