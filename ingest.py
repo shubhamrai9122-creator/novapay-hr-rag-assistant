@@ -8,11 +8,20 @@ import re
 import sys
 
 import chromadb
+from chromadb.config import Settings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
 import config
+
+try:  # keep the console output clean: no model-loading progress bars
+    from transformers.utils import logging as _hf_logging
+
+    _hf_logging.disable_progress_bar()
+    _hf_logging.set_verbosity_error()
+except Exception:
+    pass
 
 # Boilerplate repeated on every page: dropped so it does not dominate the embeddings.
 BOILERPLATE = [
@@ -37,7 +46,7 @@ def embed(texts: list[str]) -> list[list[float]]:
 
 
 def get_collection():
-    client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    client = chromadb.PersistentClient(path=str(config.CHROMA_DIR), settings=Settings(anonymized_telemetry=False))
     return client.get_or_create_collection(config.COLLECTION, metadata={"hnsw:space": "cosine"})
 
 
@@ -72,7 +81,7 @@ def build(rebuild: bool = False):
         print(f"ChromaDB already has {col.count()} chunks in {config.CHROMA_DIR} - reusing it (no re-embedding).")
         return col
     if rebuild and col.count():
-        chromadb.PersistentClient(path=str(config.CHROMA_DIR)).delete_collection(config.COLLECTION)
+        chromadb.PersistentClient(path=str(config.CHROMA_DIR), settings=Settings(anonymized_telemetry=False)).delete_collection(config.COLLECTION)
         col = get_collection()
 
     pages = load_pages()

@@ -2,7 +2,7 @@
   {
     "id": "Q1",
     "question": "What is the cliff period and total vesting schedule for Employee Stock Ownership Plans (ESOPs) granted to Band-3 engineers?",
-    "answer": "Band-3 ESOP grants are governed by a mandatory 1-year (12-month) cliff period, at the end of which 25% of the granted options vest. The total vesting schedule is 4 years (48 months), with the remaining 75% vesting in equal quarterly installments over the subsequent 12 quarters.",
+    "answer": "Band-3 ESOP grants are governed by a mandatory 1-year (12-month) cliff period, at the completion of which 25% of the granted options vest. The total vesting schedule is 4 years (48 months), with the remaining 75% vesting in equal quarterly installments over the subsequent 12 quarters.",
     "sources": [
       "page 11 (chunk p011_c00)"
     ]

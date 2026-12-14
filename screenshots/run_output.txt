@@ -4,7 +4,7 @@ ChromaDB already has 147 chunks in /Users/subhamrai/Desktop/genai_test_14dec/chr
 $ python main.py
 
 Q1. What is the cliff period and total vesting schedule for Employee Stock Ownership Plans (ESOPs) granted to Band-3 engineers?
-Answer : Band-3 ESOP grants are governed by a mandatory 1-year (12-month) cliff period, at the end of which 25% of the granted options vest. The total vesting schedule is 4 years (48 months), with the remaining 75% vesting in equal quarterly installments over the subsequent 12 quarters.
+Answer : Band-3 ESOP grants are governed by a mandatory 1-year (12-month) cliff period, at the completion of which 25% of the granted options vest. The total vesting schedule is 4 years (48 months), with the remaining 75% vesting in equal quarterly installments over the subsequent 12 quarters.
 Sources: page 11 (chunk p011_c00)
 
 Q2. Which items are listed on the 4th-floor cafeteria lunch menu for this Friday?
@@ -24,3 +24,15 @@ Answer : [not found]
 Sources: -
 
 Saved outputs.json
+
+$ python evaluate.py
+Q1: PASS  - all facts present, page 11 cited  [top chunk p011_c00 (7.97), grounded]
+Q2: PASS  - exact [not found]  [top chunk p011_c00 (-11.15), no relevant chunk retrieved]
+Q3: PASS  - all facts present, page 27 cited  [top chunk p027_c00 (8.83), grounded]
+Q4: PASS  - all facts present, page 39 cited  [top chunk p039_c00 (8.44), grounded]
+Q5: PASS  - exact [not found]  [top chunk p027_c01 (-4.02), no relevant chunk retrieved]
+
+5/5 passed
+
+$ pytest -q tests
+8 passed in 8.76s

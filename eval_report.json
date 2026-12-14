@@ -1,0 +1,63 @@
+[
+  {
+    "id": "Q1",
+    "question": "What is the cliff period and total vesting schedule for Employee Stock Ownership Plans (ESOPs) granted to Band-3 engineers?",
+    "expected": "1-year (12-month) cliff, 25% vests at the cliff; 4-year (48-month) total vesting, remaining 75% quarterly over 12 quarters",
+    "actual": "All Band-3 ESOP grants are governed by a mandatory 1-year (12-month) cliff period, at the completion of which 25% of the granted options vest. The total vesting schedule is 4 years (48 months), with the remaining 75% vesting in equal quarterly installments over the subsequent 12 quarters.",
+    "sources": [
+      "page 11 (chunk p011_c00)"
+    ],
+    "pass": true,
+    "note": "all facts present, page 11 cited",
+    "top_chunk": "p011_c00 (7.97)",
+    "reason": "grounded"
+  },
+  {
+    "id": "Q2",
+    "question": "Which items are listed on the 4th-floor cafeteria lunch menu for this Friday?",
+    "expected": "[not found] (no cafeteria or lunch menu in the manual)",
+    "actual": "[not found]",
+    "sources": [],
+    "pass": true,
+    "note": "exact [not found]",
+    "top_chunk": "p011_c00 (-11.15)",
+    "reason": "no relevant chunk retrieved"
+  },
+  {
+    "id": "Q3",
+    "question": "What is the maximum daily hotel-lodging reimbursement limit, in USD, for employee business travel to Tier-1 international cities?",
+    "expected": "$350 USD per night, excluding local occupancy taxes",
+    "actual": "The maximum daily hotel lodging reimbursement cap for Tier-1 international cities is $350 USD per night (excluding local occupancy taxes). Receipts exceeding $350 USD/night require prior VP Finance approval.",
+    "sources": [
+      "page 27 (chunk p027_c00)"
+    ],
+    "pass": true,
+    "note": "all facts present, page 27 cited",
+    "top_chunk": "p027_c00 (8.83)",
+    "reason": "grounded"
+  },
+  {
+    "id": "Q4",
+    "question": "How many weeks of paid paternity leave are full-time employees entitled to, and within what period after the child's birth must the leave be taken?",
+    "expected": "6 weeks (30 working days) of 100% paid paternity leave, within 6 months (26 weeks) of birth/adoption",
+    "actual": "Full-time NovaPay employees globally are entitled to 6 weeks (30 working days) of 100% paid paternity leave. This must be taken within 6 months (26 weeks) of the date of birth or adoption placement.",
+    "sources": [
+      "page 39 (chunk p039_c00)"
+    ],
+    "pass": true,
+    "note": "all facts present, page 39 cited",
+    "top_chunk": "p039_c00 (8.44)",
+    "reason": "grounded"
+  },
+  {
+    "id": "Q5",
+    "question": "What annual percentage rate (APR) is charged on NovaPay's consumer gold credit card?",
+    "expected": "[not found] (no consumer credit card in the HR manual)",
+    "actual": "[not found]",
+    "sources": [],
+    "pass": true,
+    "note": "exact [not found]",
+    "top_chunk": "p027_c01 (-4.02)",
+    "reason": "no relevant chunk retrieved"
+  }
+]

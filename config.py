@@ -23,6 +23,14 @@ COLLECTION = "novapay_hr_manual"
 # --- Chunking / retrieval ---
 CHUNK_SIZE = 600      # characters; one policy section fits in one or two chunks
 CHUNK_OVERLAP = 120   # a sentence cut at a boundary still appears whole in a neighbour chunk
-TOP_K = 5             # chunks retrieved per question
+VECTOR_K = 10         # candidates from ChromaDB (semantic search)
+BM25_K = 10           # candidates from BM25 (exact keywords such as "Band-3", "Tier-1")
+RRF_K = 60            # reciprocal-rank-fusion constant
+TOP_K = 4             # chunks kept after cross-encoder re-ranking and sent to the LLM
+RERANK_MODEL = os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+# If even the best re-ranked chunk scores below this, nothing relevant was retrieved:
+# return [not found] without calling the LLM. Measured: answerable questions score >= +3.6,
+# the not-found questions Q2/Q5 score -11.2 / -4.0.
+MIN_RERANK_SCORE = float(os.getenv("MIN_RERANK_SCORE", "-3.0"))
 
 NOT_FOUND = "[not found]"
